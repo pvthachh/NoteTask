@@ -7,37 +7,39 @@ import androidx.fragment.app.FragmentStatePagerAdapter;
 
 import com.mvp.notetask.PageFragment;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class MyFragmentPagerAdapter extends FragmentStatePagerAdapter {
 
-    private final int PAGE_COUNT = 3;
-    private String[] tabTitles = new String[] {"Inbox", "Today", "Next 7 days"};
-
-    public MyFragmentPagerAdapter(FragmentManager fm) {
-        super(fm, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT);
-    }
-
-    @Override
-    public Fragment getItem(int position) {
-        switch (position) {
-            case 0: return PageFragment.newInstance(0);
-            case 1: return PageFragment.newInstance(1);
-            case 2: return PageFragment.newInstance(2);
-            default: return null;
-        }
-    }
-
-    @Override
-    public int getCount() {
-        return PAGE_COUNT;
-    }
+    private String[] tabTitles = {"Inbox", "Today", "Next 7 days"};
 
     @Override
     public CharSequence getPageTitle(int position) {
         return tabTitles[position];
     }
 
+    private final List<PageFragment> fragments = new ArrayList<>();
+
+    public MyFragmentPagerAdapter(FragmentManager fm) {
+        super(fm, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT);
+
+        fragments.add(PageFragment.newInstance(0));
+        fragments.add(PageFragment.newInstance(1));
+        fragments.add(PageFragment.newInstance(2));
+    }
+
     @Override
-    public int getItemPosition(Object object) {
-        return POSITION_NONE;
+    public Fragment getItem(int position) {
+        return fragments.get(position);
+    }
+
+    @Override
+    public int getCount() {
+        return fragments.size();
+    }
+
+    public PageFragment getFragment(int position) {
+        return fragments.get(position);
     }
 }

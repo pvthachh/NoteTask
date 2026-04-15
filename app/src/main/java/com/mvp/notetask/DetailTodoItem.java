@@ -1,6 +1,5 @@
 package com.mvp.notetask;
 
-import static com.mvp.notetask.PageFragment.toDoItems;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -14,7 +13,6 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.mvp.notetask.Utils.MyDateTimeUtils;
 import com.mvp.notetask.Utils.UpdateDatabase;
 import com.mvp.notetask.databinding.ActivityDetailTodoItemBinding;
-import com.mvp.notetask.databinding.ActivityMainBinding;
 
 public class DetailTodoItem extends AppCompatActivity {
     private ActivityDetailTodoItemBinding binding;
@@ -35,7 +33,6 @@ public class DetailTodoItem extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_detail_todo_item);
         binding = ActivityDetailTodoItemBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
@@ -49,7 +46,9 @@ public class DetailTodoItem extends AppCompatActivity {
     }
 
     private void initComponents() {
-        getSupportActionBar().setTitle(getString(R.string.detail));
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle(getString(R.string.detail));
+        }
         updateDatabase = new UpdateDatabase();
         dateTimeUtils = new MyDateTimeUtils();
     }
@@ -85,20 +84,21 @@ public class DetailTodoItem extends AppCompatActivity {
         });
 
         // if delete is pressed then delete item in databse and alro remove object for notifydatsetchanged
-        deleteTodo.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(DetailTodoItem.this, getString(R.string.item_deleted), Toast.LENGTH_SHORT).show();
-                ToDoItem toDoItem = new ToDoItem(content, done, reminder, hasReminder);
-                toDoItems.remove(toDoItem);
-                // remove in database
-                oldRowId = updateDatabase.removeInDatabase(content, reminder, DetailTodoItem.this);
-                // remove existing scheduled notification if existed
-                if (!reminder.equals(" "))
-                    dateTimeUtils.cancelScheduledNotification(dateTimeUtils.getNotification(content,DetailTodoItem.this),
-                            DetailTodoItem.this, (int) oldRowId);
-                finish();
+        deleteTodo.setOnClickListener(v -> {
+            Toast.makeText(this, getString(R.string.item_deleted), Toast.LENGTH_SHORT).show();
+
+            oldRowId = updateDatabase.removeInDatabase(content, reminder, this);
+
+            if (!reminder.equals(" ")) {
+                dateTimeUtils.cancelScheduledNotification(
+                        dateTimeUtils.getNotification(content, this),
+                        this,
+                        (int) oldRowId
+                );
             }
+
+            setResult(RESULT_OK);
+            finish();
         });
     }
 }

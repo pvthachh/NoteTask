@@ -1,11 +1,9 @@
 package com.mvp.notetask;
 
-import static com.mvp.notetask.PageFragment.toDoItems;
 
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -13,8 +11,6 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.CompoundButton;
 import android.widget.DatePicker;
-import android.widget.EditText;
-import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.TimePicker;
 import android.widget.Toast;
@@ -28,7 +24,6 @@ import com.mvp.notetask.Utils.MyDateTimeUtils;
 import com.mvp.notetask.Utils.UpdateDatabase;
 import com.mvp.notetask.databinding.ActivityAddTodoItemBinding;
 
-import java.util.ArrayList;
 import java.util.Calendar;
 
 
@@ -64,26 +59,6 @@ public class AddTodoItem extends AppCompatActivity implements DatePickerDialog.O
     private TextView reminderText;
     private com.google.android.material.floatingactionbutton.FloatingActionButton addTodoBtn;
 
-//    @Override
-//    protected void onCreate(Bundle savedInstanceState) {
-//        super.onCreate(savedInstanceState);
-//        setContentView(R.layout.activity_add_todo_item);
-//        existingData = loadDataIfExist();
-//
-//        binding = ActivityAddTodoItemBinding.inflate(getLayoutInflater());
-//
-//        // lấy view
-//        materialTextInput = binding.todoEditText;
-//
-////        addTodoBtn = binding.addTodoBtn;
-//        addTodoBtn = findViewById(R.id.addTodoBtn);
-//        reminderSwitch = findViewById(R.id.reminderSwitch);
-//        buttonSetDate = findViewById(R.id.buttonSetDate);
-//        buttonSetTime = findViewById(R.id.buttonSetTime);
-//        reminderText = findViewById(R.id.reminderText);
-//        toDoItems = new ArrayList<>();
-//        initializeComponents();
-//    }
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -322,53 +297,6 @@ public class AddTodoItem extends AppCompatActivity implements DatePickerDialog.O
                 AddTodoItem.this
         );
     }
-
-
-//    @Override
-//    public void onDateSet(DatePickerDialog view, int year, int monthOfYear, int dayOfMonth) {
-//        // if the date is in the past tell user to choose again
-//        if (dateTimeUtils.checkInvalidDate(year, monthOfYear, dayOfMonth)){
-//            AlertDialog alertDialog = new AlertDialog.Builder(AddTodoItem.this).create();
-//            alertDialog.setTitle("Date not valid!");
-//            alertDialog.setIcon(R.drawable.ic_warning_black_24dp);
-//            alertDialog.setMessage("You are selecting a time a point of time in the past!");
-//            alertDialog.setButton(AlertDialog.BUTTON_NEUTRAL, "OK", new DialogInterface.OnClickListener() {
-//                @Override
-//                public void onClick(DialogInterface dialog, int which) {
-//                    dialog.dismiss();
-//                }
-//            });
-//            alertDialog.show();
-//            return;
-//        }
-//
-//        // set date value to the value user selected and change the text
-//        date = dateTimeUtils.dateToString(year, monthOfYear, dayOfMonth);
-//        reminderText.setText(getString(R.string.reminder_set_at) + " " + date + " " + time);
-//    }
-
-//    @Override
-//    public void onTimeSet(TimePickerDialog view, int hourOfDay, int minute, int second) {
-//        // if date is not chosen first but time is chosen -> make today the default date.
-//        // also check for valid time, must be today but not the past hour or minutes.
-//        if (date.equals(dateTimeUtils.fillDateIfEmpty("")) && dateTimeUtils.checkInvalidTime(hourOfDay, minute)) {
-//            AlertDialog alertDialog = new AlertDialog.Builder(AddTodoItem.this).create();
-//            alertDialog.setTitle("Time not valid!");
-//            alertDialog.setMessage("You are selecting a point of time in the past!");
-//            alertDialog.setButton(AlertDialog.BUTTON_NEUTRAL, "OK", new DialogInterface.OnClickListener() {
-//                @Override
-//                public void onClick(DialogInterface dialog, int which) {
-//                    dialog.dismiss();
-//                }
-//            });
-//            alertDialog.show();
-//            return;
-//        }
-//
-//        // set time value and update text
-//        time = dateTimeUtils.timeToString(hourOfDay, minute);
-//        reminderText.setText(getString(R.string.reminder_set_at) + " " + date + " " + time);
-//    }
 
     @Override
     public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {

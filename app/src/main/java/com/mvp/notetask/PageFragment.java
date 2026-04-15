@@ -21,7 +21,7 @@ public class PageFragment extends Fragment {
     private FragmentPageBinding binding;
 
     TodoListAdapter fragmentPagerAdapter;
-    public static ArrayList<ToDoItem> toDoItems;
+    private ArrayList<ToDoItem> data = new ArrayList<>();
 
     private static final String ARG_PAGE = "ARG_PAGE";
 
@@ -53,7 +53,7 @@ public class PageFragment extends Fragment {
         fragmentPagerAdapter = new TodoListAdapter(
                 requireContext(),
                 R.layout.todo_item,
-                toDoItems != null ? toDoItems : new ArrayList<>()
+                data
         );
 
         binding.todoList.setAdapter(fragmentPagerAdapter);
@@ -63,20 +63,21 @@ public class PageFragment extends Fragment {
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
                 Intent intent = new Intent(getContext(), DetailTodoItem.class);
 
-                ToDoItem item = toDoItems.get(position);
+                ToDoItem item = data.get(position);
                 intent.putExtra("content", item.getContent());
                 intent.putExtra("reminder", item.getReminderDate());
                 intent.putExtra("hasReminder", item.getHasReminder());
                 intent.putExtra("done", item.getDone());
 
-                startActivity(intent);
+                startActivityForResult(intent, 2);
             }
         });
     }
 
-    @Override
-    public void onResume() {
-        super.onResume();
+    public void updateData(ArrayList<ToDoItem> newData) {
+        data.clear();
+        data.addAll(newData);
+
         if (fragmentPagerAdapter != null) {
             fragmentPagerAdapter.notifyDataSetChanged();
         }

@@ -97,12 +97,22 @@ public class MyDateTimeUtils {
     /* this cancel a future notification if item is deleted or editted */
     public void cancelScheduledNotification(Notification notification,
                                             Context context, int notificationID) {
+
         Intent notificationIntent = new Intent(context, NotificationPublisher.class);
         notificationIntent.putExtra(NOTIFICATION_ID, notificationID);
         notificationIntent.putExtra(NOTIFICATION, notification);
-        PendingIntent pendingIntent = PendingIntent.getBroadcast(context, 0, notificationIntent, PendingIntent.FLAG_UPDATE_CURRENT);
-        AlarmManager alarmManager = (AlarmManager)context.getSystemService(Context.ALARM_SERVICE);
-        alarmManager.cancel(pendingIntent);
+
+        PendingIntent pendingIntent = PendingIntent.getBroadcast(
+                context,
+                notificationID, // 🔥 QUAN TRỌNG
+                notificationIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+
+        AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        if (alarmManager != null) {
+            alarmManager.cancel(pendingIntent);
+        }
     }
 
     /* This is a helper function to build a notification object */
